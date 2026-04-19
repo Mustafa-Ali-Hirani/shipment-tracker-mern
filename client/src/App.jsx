@@ -58,13 +58,16 @@ function App() {
           <div className="text-2xl font-bold">{shipments.length}</div>
           <div className="text-gray-500 text-sm">Total Shipments</div>
         </div>
+
+        {/* REVISED STATS CARD: Now correctly labels 'In Progress' for In Transit & Customs */}
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
           <div className="text-orange-500 mb-2"><Clock size={24}/></div>
           <div className="text-2xl font-bold">
             {shipments.filter(s => s.status !== 'Delivered').length}
           </div>
-          <div className="text-gray-500 text-sm">In Transit</div>
+          <div className="text-gray-500 text-sm">Active (Transit / Customs)</div>
         </div>
+
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
           <div className="text-green-500 mb-2"><CheckCircle size={24}/></div>
           <div className="text-2xl font-bold">
