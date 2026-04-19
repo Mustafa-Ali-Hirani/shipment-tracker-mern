@@ -9,7 +9,7 @@ function App() {
 
   // 1. Fetch data from our Backend API
   useEffect(() => {
-    axios.get('http://localhost:5000/api/shipments')
+    axios.get('https://shipment-tracker-mern.onrender.com/api/shipments')
       .then(res => setShipments(res.data))
       .catch(err => console.error("Error fetching data:", err));
   }, []);
@@ -30,7 +30,7 @@ function App() {
     formData.append('file', file);
 
     try {
-      await axios.post(`http://localhost:5000/api/shipments/upload/${id}`, formData);
+      await axios.post(`https://shipment-tracker-mern.onrender.com/api/shipments/upload/${id}`, formData);
       alert("✅ File sent to AI processing! n8n will update the database soon.");
     } catch (err) {
       alert("❌ Upload failed");
